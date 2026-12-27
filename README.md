@@ -1,4 +1,5 @@
 # RGHub
+all you can see in this repo is vibecoded
 
 **Лёгкая настройка мышей Logitech G напрямую по HID++ 2.0 — без G HUB, Logi Options+, драйверов и телеметрии.**
 
