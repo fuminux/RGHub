@@ -1,0 +1,32 @@
+[package]
+name = "rghub"
+version = "0.1.0"
+edition = "2021"
+description = "RGHub — лёгкая настройка мышей Logitech G по HID++ 2.0 (подсветка, DPI, кнопки, частота опроса, профили) без G HUB"
+license = "MIT"
+
+[lib]
+name = "rghub"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rghub"
+path = "src/main.rs"
+
+[[bin]]
+name = "rghub-ui"
+path = "src/bin/rghub-ui/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = { version = "=0.31.0", default-features = false, features = ["rwh_06"] }
+tray-icon = { version = "=0.21.0", default-features = false }
+wry = { version = "=0.48.0", default-features = false, features = ["protocol"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

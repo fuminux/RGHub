@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RGHub</title>
+<style>/*__FONTS__*/ /*__STYLES__*/</style>
+</head>
+<body>
+<!-- Фон: WebGL «Жидкий обсидиан», пользовательский файл (видео/картинка/html) и вуаль -->
+<div class="bg" id="bg" aria-hidden="true">
+  <div class="bg-media" id="bg-media">
+    <canvas id="bg-gl"></canvas>
+    <canvas id="bg-2d" hidden></canvas>
+    <video id="bg-video" muted loop autoplay playsinline hidden></video>
+    <img id="bg-img" alt="" hidden>
+    <iframe id="bg-html" sandbox="allow-scripts" title="Фон" tabindex="-1" hidden></iframe>
+  </div>
+  <div class="bg-veil" id="bg-veil"></div>
+</div>
+
+<!-- Своя рамка окна: только кнопки управления справа, логотип вынесен в корень для mix-blend-mode -->
+<div class="tb-logo" id="tb-logo" aria-label="RGHub">RGHub</div>
+<header class="titlebar" id="titlebar">
+  <div class="tb-spacer" aria-hidden="true"></div>
+  <div class="tb-right">
+    <button id="btn-win-min" class="tb-btn" type="button" title="Свернуть" aria-label="Свернуть окно">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+    </button>
+    <button id="btn-win-close" class="tb-btn tb-close" type="button" title="Закрыть" aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="app">
+  <div class="dock-row">
+    <nav class="dock" aria-label="Разделы RGHub">
+      <div id="tabs" class="tabs" role="tablist" aria-label="Разделы RGHub"></div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="btn-settings" class="dock-btn" type="button" title="Настройки" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1.02-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.02H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <main class="main" id="main">
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

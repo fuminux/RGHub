@@ -1,0 +1,16 @@
+# Артефакты сборки Rust
+/target/
+/installer/target/
+/dist/
+
+# Локальный предпросмотр README (scripts/preview_readme.py)
+/preview.html
+
+# Локальные логи и временные файлы
+*.log
+*.tmp
+*.bak
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
