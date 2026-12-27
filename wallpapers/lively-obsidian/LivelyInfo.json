@@ -1,0 +1,15 @@
+{
+  "AppVersion": "2.1.0.0",
+  "Title": "RGHub — Обсидиан",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": null,
+  "Desc": "Живой «жидкий обсидиан» из приложения RGHub: настраиваемые цвета, пресеты, скорость, масштаб, реакция на курсор, затемнение и качество рендера.",
+  "Author": "RGHub",
+  "License": "MIT",
+  "Contact": "https://github.com/fuminux/RGHub",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "Tags": ["obsidian", "abstract", "webgl", "rghub", "dark"],
+  "IsAbsolutePath": false
+}

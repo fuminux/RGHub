@@ -372,6 +372,18 @@ fn2 setBrightness(value)  [valueHi, valueLo, 0]
 
 Portable-архив `rghub-portable-windows-x64.zip` содержит папку `RGHub` с файлами `rghub-ui.exe`, `rghub.exe`, `WebView2Loader.dll`, `LICENSE` и `README.md` — распакуйте в любое место и запустите `rghub-ui.exe`. Установка, права администратора и реестр не требуются (кроме автозагрузки и настроек, если вы включите их в самом приложении).
 
+## Обои для Lively Wallpaper
+
+`wallpapers/lively-obsidian/` — веб-обои для [Lively Wallpaper](https://www.rocksdanister.com/lively/) с тем же WebGL-шейдером «жидкого обсидиана», что и в приложении (`ui/app.js`), и теми же значениями по умолчанию (`#090b10`, `#263144`, контраст 0.45, масштаб 1.1, затемнение 0.28). Готовый архив — `wallpapers/lively-obsidian.zip`: перетащите его в окно Lively или добавьте через «+» → Add wallpaper → Local file.
+
+Настройки идут через `LivelyProperties.json` и `livelyPropertyListener(name, val)`:
+
+- пресет (`Обсидиан`, `Графит`, `Нефрит`, `Индиго`, `Бордо`, `Пепел`, `Свой`) и свои цвета/контраст для «Свой»;
+- масштаб узора, скорость, анимация (вкл/выкл), реакция на курсор и её сила, затемнение;
+- качество рендера (масштаб шейдера 0.35 / 0.55 / 0.8 от размера экрана) и ограничение FPS (24 / 30 / 60).
+
+`LivelyInfo.json` включает `--pause-event true`: по `livelyWallpaperPlaybackChanged` цикл анимации останавливается на паузе и возобновляется при возврате. Без WebGL работает запасной 2D-режим. Подробности — в `wallpapers/lively-obsidian/README.md`.
+
 ## Сборка и релиз
 
 Нужны Windows x64 и Rust stable (edition 2021). Для проверки JS-синтаксиса в CI дополнительно используется Node.js; для самой сборки достаточно Rust.
@@ -451,6 +463,8 @@ installer/                 отдельный крейт установщика/
 scripts/package.ps1        упаковка dist/: установщик, portable zip, SHA256SUMS.txt
 scripts/preview_readme.py  локальный предпросмотр README в оформлении GitHub (preview.html)
 scripts/preview/           marked и github-markdown-css для офлайн-предпросмотра
+wallpapers/lively-obsidian/  обои для Lively Wallpaper: index.html (WebGL), LivelyInfo.json, LivelyProperties.json, thumbnail.jpg
+wallpapers/lively-obsidian.zip  готовый архив обоев для импорта в Lively
 .github/workflows/         ci.yml и release.yml (GitHub Actions)
 ```
 
